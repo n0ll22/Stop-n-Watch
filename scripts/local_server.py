@@ -358,13 +358,14 @@ class BloodSugarHandler(BaseHTTPRequestHandler):
         if self.frontend_dir is None:
             self.send_json({"error": "Not found."}, 404)
             return
+        frontend_dir = self.frontend_dir.resolve()
         relative = unquote(path).lstrip("/")
-        target = (self.frontend_dir / relative).resolve()
-        if not target.is_relative_to(self.frontend_dir):
+        target = (frontend_dir / relative).resolve()
+        if not target.is_relative_to(frontend_dir):
             self.send_error(404)
             return
         if not target.is_file() and not Path(relative).suffix:
-            target = self.frontend_dir / "index.html"
+            target = frontend_dir / "index.html"
         if not target.is_file():
             self.send_error(404)
             return

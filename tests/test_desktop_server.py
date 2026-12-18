@@ -24,7 +24,7 @@ class DesktopServerTests(unittest.TestCase):
 
         class Handler(local_server.BloodSugarHandler):
             database_file = root / "test.sqlite3"
-            frontend_dir = frontend
+            frontend_dir = frontend / ".." / "frontend"
             desktop_token = "test-token"
 
             def log_message(self, format_string, *args):
@@ -59,7 +59,10 @@ class DesktopServerTests(unittest.TestCase):
         self.assertEqual(self.request("/api/data", "test-token")[0], 200)
 
     def test_frontend_and_routes(self):
-        self.assertIn(b"desktop", self.request("/calendar", "test-token")[2])
+        for path in ("/", "/calendar"):
+            status, _, body = self.request(path, "test-token")
+            self.assertEqual(status, 200)
+            self.assertIn(b"desktop", body)
         status, content_type, _ = self.request("/app.js", "test-token")
         self.assertEqual((status, content_type), (200, "text/javascript"))
         self.assertEqual(self.request("/missing.js", "test-token")[0], 404)
