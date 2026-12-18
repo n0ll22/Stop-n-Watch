@@ -1,0 +1,677 @@
+.calories-card {
+  width: min(100%, 68rem);
+  align-self: flex-start;
+}
+
+.calories-header {
+  margin-bottom: 1.25rem;
+}
+
+.calories-description {
+  margin-top: 0.45rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.calories-header-icon {
+  width: 3.25rem;
+  height: 3.25rem;
+  color: var(--success);
+  font-size: 1.45rem;
+}
+
+.calories-day-summary {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.75fr) minmax(15rem, 1fr);
+  gap: 0.8rem;
+}
+
+.calories-date-field,
+.calories-field {
+  display: grid;
+  min-width: 0;
+  gap: 0.4rem;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.calories-date-field .field-control,
+.calories-field .field-control {
+  width: 100%;
+}
+
+.calories-field .field-control[readonly],
+.calories-field .field-control:disabled {
+  background-color: color-mix(in srgb, var(--text-secondary) 7%, var(--bg));
+  cursor: not-allowed;
+}
+
+.calories-total {
+  border-color: color-mix(in srgb, var(--success) 35%, var(--border));
+  background: linear-gradient(125deg, color-mix(in srgb, var(--success) 12%, var(--bg)), var(--bg));
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: center;
+  gap: 0.25rem 1rem;
+  padding: 0.8rem 1rem;
+}
+
+.calories-total > span {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.calories-total > strong {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  color: var(--text-primary);
+  font-size: 1.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.calories-total > strong small {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.calories-total > p {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+.calories-nutrition {
+  margin-top: 1rem;
+}
+
+.calories-nutrition-heading {
+  margin-bottom: 0.55rem;
+}
+
+.calories-nutrition-heading h2 {
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.calories-nutrition-heading p {
+  margin-top: 0.15rem;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+.calories-nutrition-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.calories-nutrition-stat {
+  display: grid;
+  min-width: 0;
+  gap: 0.2rem;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--nutrition-accent) 28%, var(--border));
+  border-top: 3px solid var(--nutrition-accent);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--nutrition-accent) 7%, var(--bg));
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.calories-nutrition-stat:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.4rem 1rem color-mix(in srgb, var(--nutrition-accent) 12%, transparent);
+}
+
+.calories-nutrition-stat[data-nutrient="proteinPer100g"],
+.calories-nutrition-stat[data-nutrient="fiberPer100g"] {
+  --nutrition-accent: var(--primary);
+}
+
+.calories-nutrition-stat[data-nutrient="carbohydratesPer100g"] {
+  --nutrition-accent: var(--success);
+}
+
+.calories-nutrition-stat[data-nutrient="fatPer100g"],
+.calories-nutrition-stat[data-nutrient="sugarPer100g"] {
+  --nutrition-accent: var(--danger);
+}
+
+.calories-nutrition-stat > span {
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+
+.calories-nutrition-stat > strong {
+  overflow: hidden;
+  color: var(--nutrition-accent);
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calories-nutrition-stat > small {
+  color: var(--text-muted);
+  font-size: 0.66rem;
+}
+
+.calories-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.calories-message {
+  margin-top: 1rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.calories-message--error {
+  border-color: var(--danger);
+  background-color: color-mix(in srgb, var(--danger) 10%, var(--bg));
+  color: var(--danger);
+}
+
+.calories-message--success {
+  border-color: var(--success);
+  background-color: color-mix(in srgb, var(--success) 10%, var(--bg));
+  color: var(--success);
+}
+
+.calories-form {
+  margin-top: 1.25rem;
+  padding: 1.1rem;
+}
+
+.calories-form-heading,
+.calories-log-heading,
+.calories-meal-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.calories-form-heading {
+  margin-bottom: 1rem;
+}
+
+.calories-form-heading h2,
+.calories-log-heading h2 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.calories-form-heading p,
+.calories-log-heading p {
+  margin-top: 0.2rem;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+.calories-barcode-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.65rem;
+  margin-bottom: 0.9rem;
+}
+
+.calories-name-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+}
+
+.calories-name-search-message {
+  margin-bottom: 0.65rem;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.calories-name-search-message--error {
+  color: var(--danger);
+}
+
+.calories-name-search-results {
+  display: grid;
+  max-height: 18rem;
+  gap: 0.4rem;
+  overflow-y: auto;
+  margin-bottom: 0.9rem;
+  padding: 0;
+  list-style: none;
+}
+
+.calories-name-search-result {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg);
+  color: var(--text-primary);
+  text-align: left;
+}
+
+.calories-name-search-result:hover,
+.calories-name-search-result:focus-visible {
+  border-color: var(--primary);
+}
+
+.calories-name-search-result-copy,
+.calories-name-search-result-info {
+  display: grid;
+  min-width: 0;
+  gap: 0.15rem;
+}
+
+.calories-name-search-result-copy strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calories-name-search-result-copy small,
+.calories-name-search-result-info small {
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+}
+
+.calories-name-search-result-info {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.calories-name-search-result-info strong {
+  font-size: 0.78rem;
+}
+
+.calories-barcode-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.calories-camera-scanner {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--bg);
+}
+
+.calories-camera-preview {
+  position: relative;
+  display: grid;
+  min-height: 12rem;
+  overflow: hidden;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  background-color: #111;
+}
+
+.calories-camera-preview video {
+  display: block;
+  width: 100%;
+  max-height: min(60vh, 26rem);
+  object-fit: cover;
+}
+
+.calories-camera-target {
+  position: absolute;
+  width: 94%;
+  height: min(12rem, 45vh);
+  min-height: 7rem;
+  border: 2px solid #fff;
+  border-radius: 0.5rem;
+  box-shadow: 0 0 0 999px rgb(0 0 0 / 16%);
+  pointer-events: none;
+}
+
+.calories-camera-focus {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.8fr) minmax(14rem, 1.2fr);
+  align-items: end;
+  gap: 0.75rem;
+}
+
+.calories-camera-focus-message {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.calories-camera-focus-distance {
+  display: grid;
+  gap: 0.4rem;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.calories-camera-focus-distance input {
+  width: 100%;
+}
+
+.calories-camera-focus-error {
+  grid-column: 1 / -1;
+  color: var(--danger);
+  font-size: 0.8rem;
+}
+
+.calories-camera-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.calories-camera-status .button {
+  min-height: 2.4rem;
+  padding: 0.5rem 0.8rem;
+}
+
+.calories-lookup-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+  color: var(--danger);
+  font-size: 0.82rem;
+}
+
+.calories-lookup-error .button {
+  min-height: 2.4rem;
+  padding: 0.5rem 0.8rem;
+}
+
+.calories-product-found {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+  margin-bottom: 0.9rem;
+  padding: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--success) 45%, var(--border));
+  border-radius: var(--radius-md);
+  background-color: color-mix(in srgb, var(--success) 8%, var(--bg));
+  font-size: 0.78rem;
+}
+
+.calories-product-found strong {
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.calories-product-found span,
+.calories-product-found small {
+  color: var(--text-secondary);
+}
+
+.calories-product-found a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.calories-form-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 0.85rem;
+}
+
+.calories-macros {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  padding: 0;
+  border: 0;
+}
+
+.calories-macros legend {
+  margin-bottom: 0.55rem;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.calories-form-actions {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 0.1rem;
+}
+
+.calories-form-actions .button {
+  min-height: 2.7rem;
+}
+
+.calories-log {
+  margin-top: 1.4rem;
+}
+
+.calories-log-heading {
+  margin-bottom: 0.8rem;
+}
+
+.calories-empty {
+  display: grid;
+  min-height: 11rem;
+  place-content: center;
+  justify-items: center;
+  gap: 0.45rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.calories-empty svg {
+  margin-bottom: 0.25rem;
+  color: var(--success);
+  font-size: 1.5rem;
+}
+
+.calories-empty strong {
+  color: var(--text-primary);
+}
+
+.calories-empty span {
+  font-size: 0.78rem;
+}
+
+.calories-meal-list {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.calories-meal-heading {
+  margin-bottom: 0.55rem;
+}
+
+.calories-meal-heading h3 {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.calories-meal-heading span {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.calories-food-list {
+  display: grid;
+  gap: 0.55rem;
+  list-style: none;
+}
+
+.calories-food-entry {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 0.9rem;
+}
+
+.calories-food-main {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.calories-food-time {
+  padding-top: 0.1rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.calories-food-copy {
+  display: grid;
+  min-width: 0;
+  gap: 0.16rem;
+}
+
+.calories-food-copy h4 {
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calories-food-copy p,
+.calories-food-copy > span,
+.calories-food-copy small {
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.calories-food-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.calories-food-actions > strong {
+  min-width: 4.5rem;
+  margin-right: 0.35rem;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.calories-food-actions > strong small {
+  color: var(--text-secondary);
+  font-size: 0.68rem;
+  font-weight: 500;
+}
+
+.calories-food-actions .icon-button {
+  width: 2.2rem;
+  height: 2.2rem;
+}
+
+@media (max-width: 700px) {
+  .calories-food-entry {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .calories-food-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 520px) {
+  .calories-header {
+    align-items: flex-start;
+  }
+
+  .calories-day-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .calories-barcode-row,
+  .calories-name-search,
+  .calories-form-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .calories-name-search > .button {
+    width: 100%;
+  }
+
+  .calories-barcode-actions {
+    flex-direction: column;
+  }
+
+  .calories-barcode-actions .button {
+    width: 100%;
+  }
+
+  .calories-camera-status {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .calories-nutrition-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .calories-camera-focus {
+    grid-template-columns: 1fr;
+  }
+
+  .calories-macros {
+    grid-column: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .calories-macros legend,
+  .calories-form-actions {
+    grid-column: auto;
+  }
+
+  .calories-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .calories-form-actions .button {
+    width: 100%;
+  }
+}

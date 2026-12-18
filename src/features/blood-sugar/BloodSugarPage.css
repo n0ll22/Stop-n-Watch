@@ -1,0 +1,255 @@
+.blood-sugar-card {
+  width: min(100%, 68rem);
+  align-self: flex-start;
+}
+
+.blood-sugar-header {
+  margin-bottom: 1.25rem;
+}
+
+.blood-sugar-description {
+  margin-top: 0.45rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.blood-sugar-header-icon {
+  width: 3.25rem;
+  height: 3.25rem;
+  color: var(--complement-blue);
+  font-size: 1.5rem;
+}
+
+.blood-sugar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.blood-sugar-file-input,
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.blood-sugar-export {
+  margin-left: auto;
+}
+
+.blood-sugar-message {
+  margin-top: 1rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.blood-sugar-message--error {
+  border-color: var(--danger);
+  background-color: color-mix(in srgb, var(--danger) 10%, var(--bg));
+  color: var(--danger);
+}
+
+.blood-sugar-message--success {
+  border-color: var(--success);
+  background-color: color-mix(in srgb, var(--success) 10%, var(--bg));
+  color: var(--success);
+}
+
+.blood-sugar-form {
+  margin-top: 1.25rem;
+  padding: 1.1rem;
+}
+
+.blood-sugar-form-heading,
+.blood-sugar-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.blood-sugar-form-heading {
+  margin-bottom: 1rem;
+}
+
+.blood-sugar-form-heading h2,
+.blood-sugar-list-heading h2 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.blood-sugar-form-heading p,
+.blood-sugar-list-heading p {
+  margin-top: 0.2rem;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+.blood-sugar-fields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 0.85rem;
+}
+
+.blood-sugar-field {
+  display: grid;
+  min-width: 0;
+  gap: 0.4rem;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.blood-sugar-field .field-control {
+  width: 100%;
+}
+
+.blood-sugar-field select {
+  color: var(--text-primary);
+}
+
+.blood-sugar-form-actions {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 0.15rem;
+}
+
+.blood-sugar-form-actions .button {
+  min-height: 2.7rem;
+}
+
+.blood-sugar-list {
+  margin-top: 1.4rem;
+}
+
+.blood-sugar-list-heading {
+  margin-bottom: 0.8rem;
+}
+
+.blood-sugar-count {
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--bg);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.blood-sugar-table {
+  min-width: 40rem;
+}
+
+.blood-sugar-table th:last-child,
+.blood-sugar-table td:last-child {
+  width: 6.5rem;
+  text-align: right;
+}
+
+.blood-sugar-table tbody tr:hover {
+  background-color: color-mix(in srgb, var(--surface) 55%, var(--bg));
+}
+
+.blood-sugar-value {
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.blood-sugar-state {
+  display: inline-flex;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.blood-sugar-state.is-set {
+  color: var(--text-secondary);
+}
+
+.blood-sugar-row-actions {
+  display: inline-flex;
+  justify-content: flex-end;
+  gap: 0.35rem;
+}
+
+.blood-sugar-row-actions .icon-button {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.blood-sugar-row-actions .icon-button--danger:hover:not(:disabled) {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.blood-sugar-empty {
+  height: 12rem;
+  color: var(--text-secondary);
+  text-align: center !important;
+}
+
+.blood-sugar-empty > * {
+  display: block;
+  margin: 0.35rem auto;
+}
+
+.blood-sugar-empty svg {
+  color: var(--complement-blue);
+  font-size: 1.5rem;
+}
+
+.blood-sugar-empty strong {
+  color: var(--text-primary);
+}
+
+.blood-sugar-empty span {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+@media (max-width: 720px) {
+  .blood-sugar-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .blood-sugar-export {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .blood-sugar-header {
+    align-items: flex-start;
+  }
+
+  .blood-sugar-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .blood-sugar-form-actions {
+    grid-column: auto;
+    flex-direction: column-reverse;
+  }
+
+  .blood-sugar-form-actions .button {
+    width: 100%;
+  }
+}

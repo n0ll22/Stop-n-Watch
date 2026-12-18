@@ -1,0 +1,201 @@
+.timer-container {
+  width: 100%;
+}
+
+.timer-controls-container {
+  margin-top: 1.5rem;
+}
+
+.timer-readout,
+.timer-editor-container {
+  min-height: 10rem;
+}
+
+.timer-readout {
+  display: grid;
+  place-items: center;
+  color: var(--text-primary);
+  font-size: clamp(3.5rem, 13vw, 6.5rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.timer-editor-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.25rem, 2vw, 1rem);
+  padding: 1rem;
+}
+
+.timer-time-field {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.timer-time-field input {
+  width: 100%;
+  padding: 0.5rem 0.15rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: var(--text-primary);
+  font-size: clamp(2.25rem, 8vw, 4rem);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.timer-time-field input:focus-visible {
+  border-color: var(--border);
+}
+
+.timer-time-field > span {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.timer-time-separator {
+  align-self: flex-start;
+  margin-top: 1rem;
+  color: var(--text-muted);
+  font-size: clamp(2rem, 7vw, 3.25rem);
+}
+
+.timer-paused-hint {
+  margin-top: 0.75rem;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.timer-progress-section {
+  margin-top: 1.75rem;
+}
+
+.timer-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.65rem;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.timer-progress-label span:first-child {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.progress-bar-container {
+  width: 100%;
+}
+
+.progress-bar-background {
+  height: 0.55rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--surface);
+}
+
+.timer-page-card:has(.timer-readout) .progress-bar-prog {
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--secondary);
+  transition: width 1000ms linear;
+}
+
+.timer-sound-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.timer-sound-copy h2 {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.timer-sound-copy p {
+  margin-top: 0.25rem;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.timer-sound-section .ringtone-container {
+  flex-shrink: 0;
+}
+
+.timer-page-shell--mini,
+.timer-page-card--mini {
+  display: contents;
+}
+
+.timer-page-card--mini > .page-header,
+.timer-page-card--mini > .timer-container,
+.timer-page-card--mini > .timer-paused-hint,
+.timer-page-card--mini > .timer-controls-container,
+.timer-page-card--mini > .timer-progress-section,
+.timer-page-card--mini > .timer-sound-section {
+  display: none;
+}
+
+.timer-mini-card {
+  display: grid;
+  gap: 0.25rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .timer-readout {
+    animation: timer-glow 3s ease-in-out infinite;
+  }
+
+  .progress-bar-prog {
+    background-image: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 28%) 50%, transparent 70%);
+    background-size: 200% 100%;
+    animation: progress-shimmer 3s linear infinite;
+  }
+
+  @keyframes timer-glow {
+    0%, 100% { box-shadow: inset 0 0 0 0 rgb(137 119 177 / 0%); }
+    50% { box-shadow: inset 0 0 2rem 0 rgb(137 119 177 / 15%); }
+  }
+
+  @keyframes progress-shimmer {
+    from { background-position: 100% 0; }
+    to { background-position: -100% 0; }
+  }
+}
+
+@media (max-width: 520px) {
+  .timer-readout,
+  .timer-editor-container {
+    min-height: 8rem;
+  }
+
+  .timer-sound-section {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .timer-sound-section .ringtone-container {
+    width: 100%;
+  }
+
+  .timer-sound-section .ringtone-select {
+    min-width: 0;
+    flex: 1;
+  }
+}

@@ -1,0 +1,149 @@
+.stopwatch-readout-panel {
+  display: flex;
+  min-height: 10rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+}
+
+.stopwatch-readout {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  color: var(--text-primary);
+  font-size: clamp(3rem, 11vw, 5.5rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.stopwatch-separator,
+.stopwatch-centiseconds {
+  color: var(--text-muted);
+}
+
+.stopwatch-centiseconds {
+  font-size: 0.48em;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.stopwatch-readout-caption {
+  margin-top: 0.85rem;
+  color: var(--text-muted);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.stopwatch-controls {
+  margin-top: 1.75rem;
+}
+
+.stopwatch-button {
+  min-width: 7rem;
+}
+
+.stopwatch-laps {
+  margin-top: 1.75rem;
+}
+
+.stopwatch-laps-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.stopwatch-laps-header h2 {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.stopwatch-laps-header > span {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.stopwatch-laps-empty {
+  padding: 1rem;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.stopwatch-laps-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+.stopwatch-laps-table td:last-child {
+  color: var(--text-secondary);
+}
+
+.stopwatch-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.stopwatch-footer-dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background-color: var(--secondary);
+}
+
+.stopwatch-mini-card {
+  display: grid;
+  gap: 0.25rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stopwatch-laps-table tbody tr {
+    animation: lap-arrive 350ms ease-out;
+  }
+
+  @keyframes lap-arrive {
+    from { opacity: 0; transform: translateX(-0.75rem); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+}
+
+@media (max-width: 520px) {
+  .stopwatch-readout-panel {
+    min-height: 8rem;
+    padding-inline: 0.5rem;
+  }
+
+  .stopwatch-readout {
+    font-size: clamp(2.4rem, 12vw, 4rem);
+  }
+
+  .stopwatch-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .stopwatch-button {
+    width: 100%;
+    min-width: 0;
+    padding-inline: 0.6rem;
+  }
+
+  .stopwatch-laps-table {
+    min-width: 26rem;
+  }
+}

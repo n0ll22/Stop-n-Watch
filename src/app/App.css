@@ -1,0 +1,214 @@
+.app-shell {
+  --navbar-height: 4.5rem;
+  min-height: 100vh;
+}
+
+.app-shell--navbar-visible .page-shell {
+  padding-top: calc(var(--navbar-height) + clamp(1.5rem, 5vw, 4rem));
+}
+
+.app-shell--navbar-visible .home-page {
+  padding-top: calc(var(--navbar-height) + clamp(1.5rem, 4vw, 3.5rem));
+}
+
+.navbar-edge-trigger {
+  position: fixed;
+  z-index: 39;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: 100%;
+  height: 1.25rem;
+  justify-content: space-between;
+}
+
+.navbar-edge-trigger > span {
+  width: calc(50% - 2rem);
+  height: 100%;
+}
+
+.navbar-reveal-button {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 50%;
+  display: grid;
+  width: 3.5rem;
+  height: 1.65rem;
+  place-items: center;
+  transform: translateX(-50%);
+  border: 1px solid var(--border);
+  border-top: 0;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-soft);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.navbar-reveal-button:hover {
+  background-color: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.navbar-reveal-button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.tool-layer {
+  display: contents;
+}
+
+.tool-layer--floating {
+  position: fixed;
+  z-index: 60;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  max-width: calc(100vw - 2rem);
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+
+.tool-layer--floating > * {
+  pointer-events: auto;
+}
+
+.tool-mini-card {
+  width: min(21rem, calc(100vw - 2rem));
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-popover);
+}
+
+.tool-mini-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.tool-mini-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.tool-mini-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+}
+
+.tool-mini-status::before {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background-color: var(--text-muted);
+  content: '';
+}
+
+.tool-mini-status--running::before {
+  background-color: var(--success);
+}
+
+.tool-mini-status--paused::before {
+  background-color: var(--warning);
+}
+
+.tool-mini-open {
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.tool-mini-open:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+
+.tool-mini-readout {
+  margin: 0.5rem 0;
+  color: var(--text-primary);
+  font-size: 1.65rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  letter-spacing: 0.025em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.tool-mini-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.tool-mini-control {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background-color: var(--bg);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.tool-mini-control:hover:not(:disabled) {
+  border-color: var(--secondary);
+  color: var(--text-primary);
+}
+
+.tool-mini-control:disabled {
+  opacity: 0.45;
+}
+
+.tool-layer--page .tool-mini-card {
+  position: fixed;
+  z-index: 60;
+  right: 1rem;
+  bottom: 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tool-mini-card {
+    animation: mini-card-arrive 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  @keyframes mini-card-arrive {
+    from { opacity: 0; transform: translateY(1rem) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+}
+
+@media (max-width: 1100px) {
+  .app-shell {
+    --navbar-height: 7.5rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .app-shell {
+    --navbar-height: 10rem;
+  }
+
+  .tool-layer--floating {
+    right: 0.5rem;
+    bottom: 0.5rem;
+    max-width: calc(100vw - 1rem);
+  }
+
+  .tool-mini-card {
+    width: min(19rem, calc(100vw - 1rem));
+  }
+}

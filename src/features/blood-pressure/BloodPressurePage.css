@@ -1,0 +1,228 @@
+.blood-pressure-card {
+  width: min(100%, 68rem);
+  align-self: flex-start;
+}
+
+.blood-pressure-header {
+  margin-bottom: 1.25rem;
+}
+
+.blood-pressure-description {
+  margin-top: 0.45rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.blood-pressure-header-icon {
+  width: 3.25rem;
+  height: 3.25rem;
+  color: var(--danger);
+  font-size: 1.5rem;
+}
+
+.blood-pressure-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.blood-pressure-message {
+  margin-top: 1rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.blood-pressure-message--error {
+  border-color: var(--danger);
+  background-color: color-mix(in srgb, var(--danger) 10%, var(--bg));
+  color: var(--danger);
+}
+
+.blood-pressure-message--success {
+  border-color: var(--success);
+  background-color: color-mix(in srgb, var(--success) 10%, var(--bg));
+  color: var(--success);
+}
+
+.blood-pressure-form {
+  margin-top: 1.25rem;
+  padding: 1.1rem;
+}
+
+.blood-pressure-form-heading,
+.blood-pressure-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.blood-pressure-form-heading {
+  margin-bottom: 1rem;
+}
+
+.blood-pressure-form-heading h2,
+.blood-pressure-list-heading h2 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.blood-pressure-form-heading p,
+.blood-pressure-list-heading p {
+  margin-top: 0.2rem;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+.blood-pressure-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 0.85rem;
+}
+
+.blood-pressure-field {
+  display: grid;
+  min-width: 0;
+  gap: 0.4rem;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.blood-pressure-field .field-control {
+  width: 100%;
+}
+
+.blood-pressure-form-actions {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 0.15rem;
+}
+
+.blood-pressure-form-actions .button {
+  min-height: 2.7rem;
+}
+
+.blood-pressure-list {
+  margin-top: 1.4rem;
+}
+
+.blood-pressure-list-heading {
+  margin-bottom: 0.8rem;
+}
+
+.blood-pressure-count {
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--bg);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.blood-pressure-table {
+  min-width: 38rem;
+}
+
+.blood-pressure-table th:last-child,
+.blood-pressure-table td:last-child {
+  width: 6.5rem;
+  text-align: right;
+}
+
+.blood-pressure-table tbody tr:hover {
+  background-color: color-mix(in srgb, var(--surface) 55%, var(--bg));
+}
+
+.blood-pressure-value {
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.blood-pressure-value span {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.blood-pressure-row-actions {
+  display: inline-flex;
+  justify-content: flex-end;
+  gap: 0.35rem;
+}
+
+.blood-pressure-row-actions .icon-button {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.blood-pressure-empty {
+  height: 12rem;
+  color: var(--text-secondary);
+  text-align: center !important;
+}
+
+.blood-pressure-empty > * {
+  display: block;
+  margin: 0.35rem auto;
+}
+
+.blood-pressure-empty svg {
+  color: var(--danger);
+  font-size: 1.5rem;
+}
+
+.blood-pressure-empty strong {
+  color: var(--text-primary);
+}
+
+.blood-pressure-empty span {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+.blood-pressure-table .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 720px) {
+  .blood-pressure-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .blood-pressure-header {
+    align-items: flex-start;
+  }
+
+  .blood-pressure-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .blood-pressure-form-actions {
+    grid-column: auto;
+    flex-direction: column-reverse;
+  }
+
+  .blood-pressure-form-actions .button {
+    width: 100%;
+  }
+}

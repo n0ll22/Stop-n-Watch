@@ -1,0 +1,366 @@
+.alarm-card {
+  width: min(100%, 56rem);
+  align-self: flex-start;
+}
+
+.alarm-header {
+  margin-bottom: 1.25rem;
+}
+
+.alarm-description {
+  margin-top: 0.45rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.alarm-header-icon {
+  width: 3.25rem;
+  height: 3.25rem;
+  color: var(--secondary);
+  font-size: 1.45rem;
+}
+
+.alarm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.alarm-actions p {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.alarm-message {
+  margin-top: 1rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.alarm-message--error {
+  border-color: var(--danger);
+  background-color: color-mix(in srgb, var(--danger) 10%, var(--bg));
+  color: var(--danger);
+}
+
+.alarm-message--success {
+  border-color: var(--success);
+  background-color: color-mix(in srgb, var(--success) 10%, var(--bg));
+  color: var(--success);
+}
+
+.alarm-form {
+  margin-top: 1.25rem;
+  padding: 1.1rem;
+}
+
+.alarm-form-heading,
+.alarm-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.alarm-form-heading {
+  margin-bottom: 1rem;
+}
+
+.alarm-form-heading h2,
+.alarm-list-heading h2 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.alarm-form-heading p,
+.alarm-list-heading p {
+  margin-top: 0.2rem;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+.alarm-form-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 1rem;
+}
+
+.alarm-field,
+.alarm-ringtone-field {
+  display: grid;
+  min-width: 0;
+  gap: 0.4rem;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.alarm-field .field-control {
+  width: 100%;
+}
+
+.alarm-time-input {
+  font-variant-numeric: tabular-nums;
+}
+
+.alarm-weekdays-field {
+  min-width: 0;
+  grid-column: 1 / -1;
+  border: 0;
+}
+
+.alarm-weekdays-field legend {
+  margin-bottom: 0.55rem;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.alarm-weekdays {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.alarm-weekday {
+  min-width: 2.8rem;
+  min-height: 2.4rem;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--bg);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.alarm-weekday:hover {
+  border-color: var(--secondary);
+}
+
+.alarm-weekday--selected {
+  border-color: var(--primary);
+  background-color: var(--primary);
+  color: #fff;
+}
+
+.alarm-ringtone-field {
+  grid-column: 1 / -1;
+}
+
+.alarm-ringtone-field .ringtone-container {
+  width: min(100%, 22rem);
+}
+
+.alarm-ringtone-field .ringtone-select {
+  min-width: 0;
+}
+
+.alarm-form-actions {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 0.1rem;
+}
+
+.alarm-form-actions .button {
+  min-height: 2.7rem;
+}
+
+.alarm-list {
+  margin-top: 1.4rem;
+}
+
+.alarm-list-heading {
+  margin-bottom: 0.8rem;
+}
+
+.alarm-count {
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--bg);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.alarm-list-items {
+  display: grid;
+  gap: 0.65rem;
+  list-style: none;
+}
+
+.alarm-list-item {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+}
+
+.alarm-list-item--disabled {
+  opacity: 0.62;
+}
+
+.alarm-list-main {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 1rem;
+}
+
+.alarm-list-time {
+  color: var(--text-primary);
+  font-size: clamp(1.6rem, 5vw, 2rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  letter-spacing: 0.015em;
+}
+
+.alarm-list-copy {
+  min-width: 0;
+}
+
+.alarm-list-copy h3 {
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.alarm-list-copy p {
+  margin-top: 0.25rem;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.alarm-list-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.alarm-list-actions .icon-button {
+  width: 2.3rem;
+  height: 2.3rem;
+}
+
+.alarm-enabled-toggle {
+  display: flex;
+  width: 2.7rem;
+  height: 1.55rem;
+  align-items: center;
+  padding: 0.15rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--surface-hover);
+  cursor: pointer;
+}
+
+.alarm-enabled-toggle > span {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background-color: var(--bg);
+  box-shadow: var(--shadow-soft);
+  transition: transform 160ms ease;
+}
+
+.alarm-enabled-toggle--on {
+  border-color: var(--success);
+  background-color: var(--success);
+}
+
+.alarm-enabled-toggle--on > span {
+  transform: translateX(1.1rem);
+}
+
+.alarm-enabled-toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.alarm-empty {
+  display: grid;
+  min-height: 11rem;
+  place-content: center;
+  justify-items: center;
+  gap: 0.45rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.alarm-empty svg {
+  margin-bottom: 0.25rem;
+  color: var(--secondary);
+  font-size: 1.5rem;
+}
+
+.alarm-empty strong {
+  color: var(--text-primary);
+}
+
+.alarm-empty span {
+  font-size: 0.78rem;
+}
+
+@media (max-width: 600px) {
+  .alarm-list-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .alarm-list-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 520px) {
+  .alarm-header {
+    align-items: flex-start;
+  }
+
+  .alarm-form-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .alarm-weekdays-field,
+  .alarm-ringtone-field,
+  .alarm-form-actions {
+    grid-column: auto;
+  }
+
+  .alarm-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .alarm-form-actions .button {
+    width: 100%;
+  }
+
+  .alarm-ringtone-field .ringtone-container {
+    width: 100%;
+  }
+
+  .alarm-list-main {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+}

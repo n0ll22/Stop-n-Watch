@@ -1,0 +1,11 @@
+.ringtone-container {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.ringtone-select {
+  min-width: 12rem;
+  flex: 1;
+  cursor: pointer;
+}

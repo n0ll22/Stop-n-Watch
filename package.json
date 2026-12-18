@@ -1,0 +1,53 @@
+{
+  "name": "stopwatch",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "dev:api": "py scripts/local_server.py",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "desktop:api": "python -m PyInstaller --noconfirm --onedir --name stopwatch-api --distpath desktop-build/api --workpath desktop-build/work --specpath desktop-build scripts/local_server.py",
+    "desktop:package": "npm run build && npm run desktop:api && electron-builder --win portable"
+  },
+  "dependencies": {
+    "@zxing/browser": "^0.2.1",
+    "@zxing/library": "^0.23.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-icons": "^5.7.0",
+    "react-router": "^8.5.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
+  },
+  "build": {
+    "appId": "com.stopwatch.desktop",
+    "productName": "Stop and Watch",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "desktop/main.cjs",
+      "package.json"
+    ],
+    "extraResources": [
+      { "from": "dist", "to": "frontend" },
+      { "from": "desktop-build/api/stopwatch-api", "to": "api" }
+    ],
+    "win": {
+      "target": "portable"
+    }
+  }
+}

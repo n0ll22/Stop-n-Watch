@@ -1,0 +1,92 @@
+.timer-popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background-color: var(--overlay);
+  backdrop-filter: blur(5px);
+  animation: popup-in 180ms ease-out;
+}
+
+.timer-popup {
+  display: flex;
+  width: min(100%, 26rem);
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  text-align: center;
+  animation: popup-in 220ms ease-out;
+}
+
+.timer-popup-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 1.25rem;
+  border-radius: 50%;
+  background-color: var(--surface-hover);
+  color: var(--secondary);
+  font-size: 1.5rem;
+}
+
+.timer-popup-icon svg {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .timer-popup-icon svg {
+    animation: alert-ring 700ms ease-in-out 2;
+    transform-origin: 50% 15%;
+  }
+
+  @keyframes alert-ring {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-15deg); }
+    75% { transform: rotate(15deg); }
+  }
+}
+
+.timer-popup-eyebrow {
+  margin-bottom: 0;
+}
+
+.timer-popup-title {
+  margin-top: 0.35rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.timer-popup-description {
+  margin-top: 0.5rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.timer-popup-dismiss {
+  width: 100%;
+  margin-top: 1.75rem;
+}
+
+.timer-popup-actions {
+  display: flex;
+  width: 100%;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.timer-popup-actions .button {
+  flex: 1;
+}
+
+@keyframes popup-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
